@@ -1,0 +1,15 @@
+CREATE DEFINER=`root`@`localhost` PROCEDURE `get_top_n_products_by_net_sales`(
+		in_market varchar(45),
+        in_fiscal_year INT,
+        in_top_n INT
+)
+BEGIN
+	select 
+	product,
+    round(sum(net_sales)/1000000,2) as net_sales_mln
+from net_sales n
+where fiscal_year = in_fiscal_year and market  = in_market
+group by product
+order by net_sales_mln desc
+limit in_top_n ;
+END
